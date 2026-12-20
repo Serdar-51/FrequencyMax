@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scaleY(.95); opacity: .8; }
+  50% { transform: scaleY(1.12); opacity: 1; }
+}
+
+@keyframes breath-guide {
+  0%, 100% { transform: scale(.7); }
+  28.5714%, 57.1429% { transform: scale(1); }
+}
+
+@keyframes blackout-breathe {
+  0%, 100% { transform: scale(.72); opacity: .45; }
+  50% { transform: scale(1.12); opacity: .85; }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
